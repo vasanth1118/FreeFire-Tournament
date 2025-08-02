@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Free Fire Tournament</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-default: url('https://thebridge.in/wp-content/uploads/2020/09/Free-Fire-feature-image-e1610258666449.jpg'); /* Main FF background */
+      --bg-uid: url('https://thebridge.in/wp-content/uploads/2020/09/Free-Fire-feature-image-e1610258666449.jpg');      /* UID */
+      --bg-name: url('https://thebridge.in/wp-content/uploads/2020/09/Free-Fire-feature-image-e1610258666449.jpg');     /* Name */
+      --bg-contact: url('https://thebridge.in/wp-content/uploads/2020/09/Free-Fire-feature-image-e1610258666449.jpg');  /* Contact */
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      height: 100vh;
+      background: var(--bg-default) no-repeat center center fixed;
+      background-size: cover;
+      position: relative;
+      color: #fff;
+      transition: background-image 0.8s ease;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 0;
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      backdrop-filter: blur(14px);
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 20px;
+      padding: 40px;
+      width: 90%;
+      max-width: 420px;
+      margin: auto;
+      top: 50%;
+      transform: translateY(-50%);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      animation: fadeInSmooth 1s ease-out;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 28px;
+      margin-bottom: 30px;
+      color: #ffffff;
+      font-weight: 600;
+      text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.8);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    input[type="number"],
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      border: none;
+      font-size: 15px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #222;
+    }
+
+    input[type="submit"] {
+      width: 100%;
+      padding: 14px;
+      background-color: #ff5722;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #e64a19;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 13px;
+      color: #ffffffcc;
+      margin-top: 25px;
+    }
+
+    @keyframes fadeInSmooth {
+      0% { opacity: 0; transform: translateY(0%) scale(0.98); }
+      100% { opacity: 1; transform: translateY(-50%) scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🔥 FREE FIRE TOURNAMENT 🔥</h1>
+    <form method="POST" action="/submit">
+      <label for="uid">Free Fire UID</label>
+      <input type="number" name="uid" id="uid" placeholder="Enter your UID" required>
+
+      <label for="name">Your Name</label>
+      <input type="text" name="name" id="name" placeholder="Enter your name" required>
+
+      <label for="contact">Contact Number</label>
+      <input type="number" name="contact" id="contact" placeholder="Enter your phone number" required>
+
+      <input type="submit" value="Register">
+    </form>
+    <div class="footer">
+      Organized by FF Squad • Play Fair 🎮
+    </div>
+  </div>
+
+  <script>
+    const uidInput = document.getElementById('uid');
+    const nameInput = document.getElementById('name');
+    const contactInput = document.getElementById('contact');
+    const body = document.body;
+
+    uidInput.addEventListener('focus', () => {
+      body.style.backgroundImage = "var(--bg-uid)";
+    });
+
+    nameInput.addEventListener('focus', () => {
+      body.style.backgroundImage = "var(--bg-name)";
+    });
+
+    contactInput.addEventListener('focus', () => {
+      body.style.backgroundImage = "var(--bg-contact)";
+    });
+
+    document.addEventListener('click', () => {
+      if (![uidInput, nameInput, contactInput].includes(document.activeElement)) {
+        body.style.backgroundImage = "var(--bg-default)";
+      }
+    });
+  </script>
+</body>
+</html>
